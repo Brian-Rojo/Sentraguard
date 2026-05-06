@@ -1,0 +1,11 @@
+{
+  "anomaly_threshold": 0.75,
+  "sample_interval_ms": 2000,
+  "log_level": "INFO",
+  "log_path": "/var/log/sentraguard.log",
+  "weights_path": "/var/lib/sentraguard/weights.bin",
+  "api_host": "127.0.0.1",
+  "api_port": 8080,
+  "daemon_mode": 0,
+  "verbose": 0
+}

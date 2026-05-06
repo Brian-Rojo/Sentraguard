@@ -1,0 +1,30 @@
+[Unit]
+Description=SENTRAGUARD - Lightweight AI Security Monitoring Agent
+Documentation=https://github.com/sentraguard/sentraguard
+After=network.target
+Wants=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/sentraguard -c /etc/sentraguard/config.json
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+Environment="SENTRAGUARD_CONFIG=/etc/sentraguard/config.json"
+Environment="SENTRAGUARD_LOG=/var/log/sentraguard.log"
+
+User=root
+Group=root
+
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log /var/run /var/lib/sentraguard /etc/sentraguard
+
+[Install]
+WantedBy=multi-user.target
